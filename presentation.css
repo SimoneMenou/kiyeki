@@ -1,0 +1,457 @@
+/* ============================================================
+   style.css — l'habillage de la présentation KIYEKI
+   ============================================================ */
+
+/* Les couleurs sont rangées ici : on les change à un seul endroit. */
+:root {
+  --noir: #141414;
+  --rouge: #e31e24;
+  --jaune: #ffe600;
+  --orange: #f08a00;
+  --bleu-clair: #a6d8f7;
+  --vert: #089a44;
+  --mauve: #8f88b0;
+  --gris: #8a8a8a;
+
+  /* Une police étroite et grasse pour les gros mots, comme sur l'original. */
+  --etroite: Bahnschrift, "DIN Condensed", "Roboto Condensed", "Arial Narrow", "Liberation Sans Narrow", sans-serif;
+  --simple: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+/* L'attribut hidden doit toujours gagner, même sur un élément en flex. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: var(--noir);
+  font-family: var(--simple);
+  line-height: 1.3;
+}
+
+:focus-visible {
+  outline: 3px solid #1a73e8;
+  outline-offset: 2px;
+}
+
+/* ---------- Le cadre au format téléphone ---------- */
+.cadre {
+  width: min(100%, 26rem);
+  height: min(100dvh, 46rem);
+  display: flex;
+  flex-direction: column;
+  border: 3px solid var(--noir);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.logo svg,
+.logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* La zone du milieu prend toute la place restante. */
+.ecrans {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.ecran {
+  min-height: 100%;
+  padding: 1rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+/* ---------- Les titres ---------- */
+.ecran h1 { margin: 0; }
+
+.titre-fin {
+  font-family: var(--etroite);
+  font-size: 1.5rem;
+  font-weight: 300;
+  text-align: left;
+  align-self: stretch;
+}
+.titre-fin strong { color: var(--rouge); font-weight: 700; }
+
+.titre-simple {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 400;
+}
+
+.titre-petit {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.titre-gras {
+  font-family: var(--etroite);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.05;
+  max-width: 14rem;
+}
+
+/* ---------- Le gros bouton rouge ---------- */
+.bouton-rouge {
+  margin-top: auto; /* le bouton se colle en bas de l'écran */
+  padding: 0.4rem 1.5rem;
+  font-family: var(--etroite);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--jaune);
+  background: var(--rouge);
+  border: 2px solid #a01015;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.bouton-rouge:hover { background: #c9151b; }
+
+/* ---------- Écran 1 : accueil ---------- */
+.ecran-accueil {
+  background: linear-gradient(#020420 0%, #06082e 55%, #47200a 82%, #050505 100%);
+}
+
+.panneaux {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 20rem;
+}
+
+/* Tous les panneaux sont empilés au même endroit, invisibles par défaut. */
+.panneau {
+  position: absolute;
+  inset: 0 16%;
+  padding: 1rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  background: linear-gradient(135deg, #f7d400, var(--orange) 55%, #f7c600);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+/* Les trois positions données par app.js */
+.panneau.centre { opacity: 1; transform: none; z-index: 2; }
+.panneau.gauche { opacity: 1; transform: translateX(-30%) scale(0.72); z-index: 1; }
+.panneau.droite { opacity: 1; transform: translateX(30%) scale(0.72); z-index: 1; }
+
+.panneau p { margin: 0; }
+
+.mot {
+  font-family: var(--etroite);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.mot-petit {
+  font-family: var(--etroite);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.icone-geante {
+  font-size: 4rem;
+  line-height: 1.1;
+}
+
+/* Les drapeaux sont dessinés avec des dégradés : pas besoin d'image. */
+.drapeau {
+  width: 7.5rem;
+  height: 4.5rem;
+  margin: 0.25rem 0 0.75rem;
+  border: 1px solid rgb(0 0 0 / 0.25);
+}
+.drapeau-france {
+  background: linear-gradient(90deg, #0055a4 33.3%, #fff 33.3% 66.6%, #ef4135 66.6%);
+}
+.drapeau-belgique {
+  background: linear-gradient(90deg, #000 33.3%, #fdda24 33.3% 66.6%, #ef3340 66.6%);
+}
+.drapeau-luxembourg {
+  background: linear-gradient(#ed2939 33.3%, #fff 33.3% 66.6%, #00a1de 66.6%);
+}
+/* La croix suisse : deux bandes blanches posées sur du rouge. */
+.drapeau-suisse {
+  background:
+    linear-gradient(#fff, #fff) center / 20% 62% no-repeat,
+    linear-gradient(#fff, #fff) center / 62% 20% no-repeat,
+    #da291c;
+  background-size: 1rem 3rem, 3rem 1rem, auto;
+}
+
+/* ---------- Écran 2 : les rubriques ---------- */
+.rubriques {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem 0.5rem;
+}
+
+.rubriques li {
+  font-family: var(--etroite);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.icone {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: 0.25rem;
+  background: var(--bleu-clair);
+  border-radius: 8px;
+  font-size: 2rem;
+  object-fit: cover;
+}
+
+.accroche {
+  margin: 0;
+  padding-top: 0.5rem;
+  border-top: 3px solid var(--bleu-clair);
+  font-family: var(--etroite);
+  font-size: 1.375rem;
+  font-weight: 300;
+  text-align: left;
+}
+
+.accroche strong { font-weight: 700; }
+
+/* ---------- Écran 3 : annonce gratuite ---------- */
+.annonce-gratuite {
+  width: 100%;
+  max-width: 17rem;
+  font-family: var(--etroite);
+  font-weight: 700;
+}
+
+.annonce-nom {
+  margin: 0;
+  padding: 0.4rem;
+  background: #2b2b2b;
+  color: #fff;
+  font-size: 1.625rem;
+}
+
+.annonce-corps {
+  padding: 0.5rem;
+  background: var(--bleu-clair);
+  font-size: 1.625rem;
+  line-height: 1.15;
+}
+.annonce-corps p { margin: 0; }
+.annonce-tel { color: var(--vert); }
+
+/* ---------- Écran 4 : annonce payante ---------- */
+.annonce-payante {
+  width: 100%;
+  max-width: 17rem;
+  display: grid;
+  gap: 3px;
+  color: #fff;
+}
+
+.payante-titre {
+  margin: 0;
+  padding: 0.25rem;
+  background: var(--mauve);
+  font-family: var(--etroite);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.payante-titre-fin { font-weight: 300; }
+
+.photos {
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  object-fit: cover;
+  font-family: var(--etroite);
+  font-size: 1.25rem;
+  color: #fff;
+}
+/* Trois fonds provisoires, en attendant les vraies photos. */
+.photo-a { background: linear-gradient(135deg, #5c4a3a, #b98d5e); }
+.photo-b { background: linear-gradient(135deg, #2f4f4a, #7fae9e); }
+.photo-c { background: linear-gradient(135deg, #4a3a5c, #a58fc0); }
+
+.fleche {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--noir);
+  background: #fff;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+  cursor: pointer;
+}
+.fleche-gauche { left: -0.5rem; }
+.fleche-droite { right: -0.5rem; }
+
+.payante-texte {
+  padding: 0.5rem 0.75rem 0.75rem;
+  background: var(--mauve);
+  font-size: 0.8125rem;
+  text-align: justify;
+}
+.payante-texte p { margin: 0 0 0.5rem; }
+
+.bouton-contacter {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0.15rem 1.5rem;
+  background: var(--rouge);
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.note-rouge {
+  margin: 0;
+  font-family: var(--etroite);
+  font-size: 1.125rem;
+  color: var(--rouge);
+}
+
+/* ---------- Écran 5 : contact ---------- */
+.bouton-vert {
+  width: 100%;
+  max-width: 14rem;
+  padding: 0.75rem 1rem;
+  background: var(--vert);
+  color: #fff;
+  border-radius: 8px;
+  box-shadow: -4px 4px 0 #2b2b2b;
+  font-family: var(--etroite);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+}
+.bouton-vert:hover { background: #067a36; }
+
+.contacts {
+  display: flex;
+  gap: 1rem;
+}
+
+.pastille {
+  width: 3.5rem;
+  height: 3.5rem;
+  display: grid;
+  place-items: center;
+  background: #e6f6ec;
+  border: 2px solid var(--vert);
+  border-radius: 50%;
+  font-size: 1.75rem;
+  text-decoration: none;
+}
+
+.coordonnees {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 15rem;
+  font-family: var(--etroite);
+  font-size: 1.125rem;
+}
+
+.coordonnees li {
+  padding: 0.4rem 0;
+  border-top: 3px solid var(--gris);
+}
+.coordonnees li:last-child { border-bottom: 3px solid var(--gris); }
+
+.numero,
+.adresse-web {
+  display: block;
+  font-weight: 700;
+  color: var(--gris);
+  text-decoration: none;
+}
+.numero { font-size: 2rem; line-height: 1.1; }
+.adresse-web { font-size: 1.5rem; }
+.numero:hover,
+.adresse-web:hover { color: var(--noir); }
+
+/* ---------- La barre de navigation du bas ---------- */
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.75rem;
+  border-top: 1px solid #ddd;
+  background: #f4f4f4;
+}
+
+.nav-fleche {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  font-size: 1.125rem;
+  color: #fff;
+  background: #777;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.nav-fleche:disabled { opacity: 0.3; cursor: default; }
+
+.points {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.point {
+  width: 0.75rem;
+  height: 0.75rem;
+  padding: 0;
+  background: #c4c4c4;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.point.actif { background: #444; }
+
+/* Pas de mouvement pour les personnes qui l'ont désactivé. */
+@media (prefers-reduced-motion: reduce) {
+  .panneau { transition: none; }
+}

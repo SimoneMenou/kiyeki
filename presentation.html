@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KIYEKI</title>
+  <link rel="stylesheet" href="presentation.css">
+</head>
+<body>
+
+<!-- Le cadre au format téléphone : logo en haut, écran au milieu, navigation en bas -->
+<div class="cadre">
+
+  <!-- ===== LOGO (dessin provisoire en SVG) =====
+       Pour mettre le vrai logo : remplace tout le <svg>...</svg> par
+       <img src="images/logo.png" alt="KIYEKI">                          -->
+  <header class="logo">
+    <svg viewBox="0 0 360 120" role="img" aria-label="KIYEKI">
+      <rect width="360" height="120" fill="#141414"/>
+      <polygon points="24,6 84,6 24,62" fill="#e1251b"/>
+      <polygon points="24,72 24,114 62,114" fill="#f7dc11"/>
+      <line x1="24" y1="68" x2="92" y2="4" stroke="#fff" stroke-width="7"/>
+      <line x1="46" y1="50" x2="96" y2="116" stroke="#fff" stroke-width="7"/>
+      <text x="104" y="100" fill="#fff" font-family="Arial, Helvetica, sans-serif"
+            font-size="104" textLength="246" lengthAdjust="spacingAndGlyphs">IYEKI</text>
+    </svg>
+  </header>
+
+  <main class="ecrans">
+
+    <!-- ===== ÉCRAN 1 : accueil, les panneaux défilent tout seuls ===== -->
+    <section class="ecran ecran-accueil" aria-label="Accueil">
+      <div class="panneaux" id="panneaux">
+
+        <div class="panneau">
+          <span class="icone-geante" aria-hidden="true">🍽️</span>
+          <p class="mot">Restos</p>
+          <span class="icone-geante" aria-hidden="true">👨🏾‍🍳</span>
+          <p class="mot">Traiteurs</p>
+        </div>
+
+        <div class="panneau">
+          <span class="icone-geante" aria-hidden="true">💇🏾‍♀️</span>
+          <p class="mot">Salons</p>
+          <p class="mot-petit">de coiffure<br>et de soins<br>esthétiques</p>
+        </div>
+
+        <div class="panneau">
+          <span class="icone-geante" aria-hidden="true">👗</span>
+          <p class="mot">Mode</p>
+          <span class="icone-geante" aria-hidden="true">🧴</span>
+          <p class="mot">Cosmétiques</p>
+        </div>
+
+        <div class="panneau">
+          <p class="mot">France</p>
+          <span class="drapeau drapeau-france" role="img" aria-label="Drapeau français"></span>
+          <p class="mot">Belgique</p>
+          <span class="drapeau drapeau-belgique" role="img" aria-label="Drapeau belge"></span>
+        </div>
+
+        <div class="panneau">
+          <p class="mot">Luxembourg</p>
+          <span class="drapeau drapeau-luxembourg" role="img" aria-label="Drapeau luxembourgeois"></span>
+          <p class="mot">Suisse</p>
+          <span class="drapeau drapeau-suisse" role="img" aria-label="Drapeau suisse"></span>
+        </div>
+
+        <!-- Ce panneau était à moitié caché dans l'original : texte à vérifier -->
+        <div class="panneau">
+          <p class="mot-petit">Toutes les</p>
+          <p class="mot">activités<br>africaines</p>
+          <p class="mot-petit">en Europe<br>dans une<br>seule appli</p>
+        </div>
+
+      </div>
+      <button type="button" class="bouton-rouge" data-aller="suivant">Découvrez <span aria-hidden="true">👆</span></button>
+    </section>
+
+    <!-- ===== ÉCRAN 2 : les rubriques ===== -->
+    <section class="ecran" aria-label="Les rubriques" hidden>
+      <h1 class="titre-fin">Toutes les <strong>activités africaines</strong> sont classées par rubriques</h1>
+
+      <!-- Pour mettre une vraie icône : remplace <span class="icone">🍽️</span>
+           par <img class="icone" src="images/restaurants.png" alt="">       -->
+      <ul class="rubriques">
+        <li><span class="icone" aria-hidden="true">🍽️</span>Restaurants &amp; Bars</li>
+        <li><span class="icone" aria-hidden="true">🛎️</span>Services Traiteurs</li>
+        <li><span class="icone" aria-hidden="true">🥡</span>Take Away</li>
+        <li><span class="icone" aria-hidden="true">🧺</span>Alimentations Épiceries</li>
+        <li><span class="icone" aria-hidden="true">💇🏾‍♀️</span>Salons de coiffure</li>
+        <li><span class="icone" aria-hidden="true">💅🏾</span>Salons Esthétique</li>
+        <li><span class="icone" aria-hidden="true">👚</span>Boutiques Vêtements</li>
+        <li><span class="icone" aria-hidden="true">🧴</span>Boutiques de Cosmétiques</li>
+        <!-- "Bijouteries" et "Couturiers" étaient cachés par la main animée : à vérifier -->
+        <li><span class="icone" aria-hidden="true">📿</span>Bijouteries</li>
+        <li><span class="icone" aria-hidden="true">🧵</span>Couturiers</li>
+        <li><span class="icone" aria-hidden="true">👗</span>Stylistes</li>
+        <li><span class="icone" aria-hidden="true">🎭</span>Arts et artisanat</li>
+      </ul>
+
+      <p class="accroche"><strong>En un clic :</strong> les gens découvrent votre activité rapidement.</p>
+      <button type="button" class="bouton-rouge" data-aller="suivant">Continuez <span aria-hidden="true">👆</span></button>
+    </section>
+
+    <!-- ===== ÉCRAN 3 : exemple d'annonce gratuite ===== -->
+    <section class="ecran" aria-label="Annonce gratuite" hidden>
+      <h1 class="titre-simple">Voici un exemple d'une annonce <strong>gratuite</strong></h1>
+
+      <div class="annonce-gratuite">
+        <p class="annonce-nom">Boutique Nseya</p>
+        <div class="annonce-corps">
+          <p>Chaussé d'Ypres 22<br>1110 Bruxelles</p>
+          <p class="annonce-tel"><span aria-hidden="true">📞</span> 0412.55.55.55</p>
+        </div>
+      </div>
+
+      <p class="titre-simple">Pour voir des exemples d'annonces payantes</p>
+      <button type="button" class="bouton-rouge" data-aller="suivant">Cliquez ici <span aria-hidden="true">👆</span></button>
+    </section>
+
+    <!-- ===== ÉCRAN 4 : exemple d'annonce payante ===== -->
+    <section class="ecran" aria-label="Annonce payante" hidden>
+      <h1 class="titre-petit">Voici des exemples d'annonces payantes plus avantageuses avec photo et description de votre activité.</h1>
+
+      <div class="annonce-payante">
+        <p class="payante-titre">Traiteur</p>
+
+        <!-- Le petit carrousel de photos.
+             Pour mettre une vraie photo : remplace une <div class="photo ...">
+             par <img class="photo" src="images/traiteur-1.jpg" alt="...">      -->
+        <div class="photos" id="photos">
+          <div class="photo photo-a">Photo 1</div>
+          <div class="photo photo-b" hidden>Photo 2</div>
+          <div class="photo photo-c" hidden>Photo 3</div>
+          <button type="button" class="fleche fleche-gauche" id="photo-avant" aria-label="Photo précédente">‹</button>
+          <button type="button" class="fleche fleche-droite" id="photo-apres" aria-label="Photo suivante">›</button>
+        </div>
+
+        <p class="payante-titre payante-titre-fin">Description</p>
+        <div class="payante-texte">
+          <p>Ici la description de votre offre, votre gamme, sa spécificité. Ici la description de votre offre, votre gamme, sa spécificité.</p>
+          <span class="bouton-contacter">CONTACTER</span>
+        </div>
+      </div>
+
+      <p class="note-rouge">↑ Les clients vous contactent directement à partir de l'appli</p>
+      <button type="button" class="bouton-rouge" data-aller="suivant">Continuez <span aria-hidden="true">👆</span></button>
+    </section>
+
+    <!-- ===== ÉCRAN 5 : contact ===== -->
+    <section class="ecran" aria-label="Inscrire votre activité" hidden>
+      <h1 class="titre-gras">Pour réserver ou poser une question</h1>
+
+      <a class="bouton-vert" href="https://www.kiyeki.com">Connectez vous à notre site internet</a>
+
+      <!-- COORDONNÉES PROVISOIRES (fictives) : le site est public.
+           Quand tu voudras mettre les vraies, remplace les numéros et l'e-mail,
+           et remets les liens : href="tel:+32..." , href="https://wa.me/32..." , href="mailto:..." -->
+      <div class="contacts">
+        <a class="pastille" href="#" aria-label="Écrire sur WhatsApp">💬</a>
+        <a class="pastille" href="#" aria-label="Téléphoner">📞</a>
+      </div>
+
+      <ul class="coordonnees">
+        <li><a class="numero" href="#">0400 00 00 00</a>A partir de la Belgique.</li>
+        <li><a class="numero" href="#">+32 400 00 00 00</a>A partir de la France et de l'Europe</li>
+        <li>
+          <a class="adresse-web" href="#">✉️ contact@exemple.com</a>
+          <a class="adresse-web" href="https://www.kiyeki.com">🌍 www.kiyeki.com</a>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- ===== NAVIGATION : flèches + un point par écran ===== -->
+  <nav class="navigation" aria-label="Pages">
+    <button type="button" class="nav-fleche" data-aller="precedent" aria-label="Page précédente">←</button>
+    <div class="points" id="points"></div>
+    <button type="button" class="nav-fleche" data-aller="suivant" aria-label="Page suivante">→</button>
+  </nav>
+
+</div>
+
+<script src="presentation.js"></script>
+</body>
+</html>

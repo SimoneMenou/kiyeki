@@ -1,0 +1,499 @@
+/* ============================================================
+   site.css — l'habillage de la page d'accueil KIYEKI
+   Idée : un magazine. Fond blanc, traits fins, titres en serif,
+   capitales étroites pour les rubriques, et les trois couleurs
+   du logo (noir, rouge, jaune) pour les étiquettes.
+   ============================================================ */
+
+/* Les couleurs et polices sont rangées ici : on les change à un seul endroit. */
+:root {
+  --noir: #141414;
+  --gris: #6f6f6f;
+  --trait: #cfcfcf;
+  --fond-photo: #ededed;
+  --rouge: #e1251b;
+  --jaune: #f7dc11;
+
+  --serif: Georgia, "Times New Roman", serif;
+  --etroite: Bahnschrift, "DIN Condensed", "Roboto Condensed", "Arial Narrow", "Liberation Sans Narrow", sans-serif;
+  --simple: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  /* Le motif géométrique, répété sur tout le fond de la page.
+     On ne le voit que sur les côtés : la colonne blanche le cache au milieu. */
+  background: var(--noir) url("motif.svg") repeat;
+  background-size: 120px 160px;
+  color: var(--noir);
+  font-family: var(--simple);
+  line-height: 1.5;
+}
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--rouge);
+  outline-offset: 2px;
+}
+
+/* La colonne blanche du milieu.
+   Elle laisse toujours au moins 5rem de motif visible de chaque côté. */
+.page {
+  width: min(70rem, 100% - 10rem);
+  margin-inline: auto;
+  background: #fff;
+  border-inline: 6px solid var(--noir);
+}
+
+/* La largeur maximale du contenu, centrée dans la page. */
+.largeur {
+  max-width: 73rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* ---------- En-tête : devise, liens, logo centré ---------- */
+.entete {
+  max-width: 73rem;
+  margin-inline: auto;
+  padding: 1rem 1.25rem 1.25rem;
+  text-align: center;
+}
+
+.entete-haut {
+  position: relative;
+  min-height: 1.75rem;
+}
+
+.devise {
+  margin: 0 0 0.75rem;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.liens-utiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  top: 0.25rem;
+  right: 0;
+  display: flex;
+  gap: 1.25rem;
+  font-family: var(--etroite);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.liens-utiles a { text-decoration: none; }
+.liens-utiles a:hover { text-decoration: underline; }
+
+.logo {
+  display: inline-block;
+  width: min(100%, 17rem);
+}
+.logo svg,
+.logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Les onglets ---------- */
+.onglets {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+}
+
+.onglets ul {
+  list-style: none;
+  max-width: 70.5rem;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem 2.5rem;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--noir);
+}
+
+.onglets a {
+  display: block;
+  padding: 0.75rem 0;
+  font-family: var(--etroite);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 4px solid transparent;
+}
+.onglets a:hover,
+.onglets a.actif { border-bottom-color: var(--rouge); }
+
+/* Quand on clique un onglet, la partie s'arrête sous la barre collée. */
+section[id] { scroll-margin-top: 4rem; }
+
+/* ---------- Les étiquettes colorées ---------- */
+.etiquette {
+  display: inline-block;
+  margin: 0;
+  padding: 0.15rem 0.6rem;
+  font-family: var(--etroite);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.etiquette-jaune { background: var(--jaune); color: var(--noir); }
+.etiquette-rouge { background: var(--rouge); color: #fff; }
+
+/* Une étiquette posée dans le coin bas-gauche d'une photo. */
+.sur-photo {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+
+/* ---------- Les photos ---------- */
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--fond-photo);
+  overflow: hidden;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Le message affiché tant que la photo n'est pas dans images/ */
+.photo-attente {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0.5rem;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  color: var(--gris);
+  text-align: center;
+  overflow-wrap: anywhere;
+  /* De fines hachures, pour bien voir que c'est un emplacement vide. */
+  background: repeating-linear-gradient(45deg, transparent 0 10px, rgb(0 0 0 / 0.04) 10px 20px);
+}
+
+/* ---------- À la une ---------- */
+.une {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.une-principale { position: relative; }
+
+/* La grande photo est décalée vers la droite... */
+.photo-une {
+  margin-left: 30%;
+  aspect-ratio: 4 / 3;
+}
+
+/* ...et le bloc de texte blanc vient mordre dessus. */
+.une-texte {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 44%;
+  padding: 0 1.5rem 1.5rem 0;
+  background: #fff;
+}
+
+.une-texte h1 {
+  margin: 0.75rem 0 1rem;
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  line-height: 1.1;
+}
+
+.chapo {
+  margin: 0 0 0.75rem;
+  color: var(--gris);
+}
+
+.lire {
+  font-family: var(--etroite);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.lire:hover { color: var(--rouge); text-decoration: underline; }
+
+/* ---------- Les cartes à bordure fine ---------- */
+.carte {
+  border: 1px solid var(--trait);
+  background: #fff;
+}
+
+.carte-texte { padding: 1rem; }
+
+.carte h2,
+.carte h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.carte-texte p {
+  margin: 0 0 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--gris);
+}
+
+/* ---------- Un bloc = une partie de la page avec son titre ---------- */
+.bloc { margin-top: 4.5rem; }
+
+.titre-bloc {
+  margin: 0 0 1.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--noir);
+  font-family: var(--etroite);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.grille {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* ---------- Présentation : le téléphone et les 5 étapes ---------- */
+.presentation {
+  display: grid;
+  grid-template-columns: 26rem 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.telephone {
+  display: block;
+  width: 100%;
+  height: 46rem;
+  border: none;
+}
+
+.etapes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.etapes li {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  column-gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--trait);
+}
+.etapes li:last-child { border-bottom: 1px solid var(--trait); }
+
+.etape-numero {
+  grid-row: span 2;
+  font-family: var(--etroite);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--rouge);
+}
+
+.etapes h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+}
+
+.etapes p {
+  margin: 0.25rem 0 0;
+  color: var(--gris);
+}
+
+/* ---------- Rubriques ---------- */
+.grille-rubriques { grid-template-columns: repeat(4, 1fr); }
+
+.grille-rubriques h3 {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  font-size: 1.125rem;
+}
+
+/* ---------- Annonces ---------- */
+.grille-annonces { grid-template-columns: repeat(2, 1fr); }
+.grille-annonces .photo { aspect-ratio: 16 / 9; }
+
+.liste-simple {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.9375rem;
+}
+.liste-simple li { margin-bottom: 0.25rem; }
+
+/* ---------- Pays ---------- */
+.grille-pays {
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+  font-family: var(--etroite);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.grille-pays li {
+  padding: 1.5rem 1rem;
+  border: 1px solid var(--trait);
+}
+
+/* Les drapeaux sont dessinés avec des dégradés : pas besoin d'image. */
+.drapeau {
+  display: block;
+  width: 6rem;
+  height: 4rem;
+  margin: 0 auto 0.75rem;
+  border: 1px solid var(--trait);
+}
+.drapeau-france {
+  background: linear-gradient(90deg, #0055a4 33.3%, #fff 33.3% 66.6%, #ef4135 66.6%);
+}
+.drapeau-belgique {
+  background: linear-gradient(90deg, #000 33.3%, #fdda24 33.3% 66.6%, #ef3340 66.6%);
+}
+.drapeau-luxembourg {
+  background: linear-gradient(#ed2939 33.3%, #fff 33.3% 66.6%, #00a1de 66.6%);
+}
+/* La croix suisse : deux bandes blanches posées sur du rouge. */
+.drapeau-suisse {
+  background:
+    linear-gradient(#fff, #fff) center / 0.8rem 2.6rem no-repeat,
+    linear-gradient(#fff, #fff) center / 2.6rem 0.8rem no-repeat,
+    #da291c;
+}
+
+/* ---------- Contact : un grand bandeau noir ---------- */
+.contact {
+  margin-top: 4.5rem;
+  padding: 3.5rem 0;
+  background: var(--noir);
+  color: #fff;
+}
+
+.contact-interieur {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.titre-contact {
+  margin: 0 0 1.5rem;
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.bouton {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: var(--jaune);
+  color: var(--noir);
+  font-family: var(--etroite);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.bouton:hover { background: #fff; }
+
+.coordonnees {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.coordonnees li {
+  padding: 1rem 0;
+  border-top: 1px solid #555;
+}
+.coordonnees li:last-child { border-bottom: 1px solid #555; }
+
+.numero {
+  display: block;
+  font-family: var(--etroite);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+}
+.numero:hover { color: var(--jaune); }
+
+/* ---------- Pied de page ---------- */
+.pied {
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--gris);
+}
+.pied p { margin: 0; }
+
+/* ---------- Écrans moyens ---------- */
+@media (max-width: 60rem) {
+  /* Plus assez de place pour les côtés : la colonne prend toute la largeur. */
+  .page { width: 100%; border-inline: none; }
+  .une { grid-template-columns: 1fr; }
+  .presentation { grid-template-columns: minmax(0, 26rem); justify-content: center; }
+  .etapes { width: 100%; }
+  .grille-rubriques { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- Téléphones ---------- */
+@media (max-width: 40rem) {
+  .liens-utiles { position: static; justify-content: center; margin-bottom: 0.75rem; }
+  .onglets ul { gap: 0 0.9rem; }
+  .onglets a { font-size: 0.875rem; letter-spacing: 0; padding: 0.5rem 0; }
+
+  /* À la une : le texte repasse simplement au-dessus de la photo. */
+  .une-texte { position: static; width: auto; padding: 0 0 1rem; }
+  .photo-une { margin-left: 0; }
+
+  .grille-rubriques,
+  .grille-pays { grid-template-columns: repeat(2, 1fr); }
+  .grille-annonces,
+  .contact-interieur { grid-template-columns: 1fr; }
+}
+
+/* Pas de défilement animé pour les personnes qui l'ont désactivé. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

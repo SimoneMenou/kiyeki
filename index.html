@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KIYEKI — Toutes les activités africaines, en un clic</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<!-- ============================================================
+     LES PHOTOS
+     Chaque photo est une balise <img src="images/....jpg">.
+     Tant que le fichier n'existe pas, la page affiche à la place
+     un cadre gris avec le nom du fichier attendu.
+     => Il suffit de déposer ta photo dans le dossier images/
+        avec le bon nom. Rien à changer dans le code.
+     ============================================================ -->
+
+<!-- La colonne blanche du milieu. Autour d'elle, on voit le motif (motif.svg). -->
+<div class="page">
+
+<!-- ===== EN-TÊTE ===== -->
+<header class="entete">
+  <div class="entete-haut">
+    <p class="devise">Toutes les activités africaines, en un clic</p>
+    <ul class="liens-utiles">
+      <li><a href="#annonces">Inscrire votre activité</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- Logo provisoire en SVG.
+       Pour le vrai logo : remplace tout le <svg>...</svg> par
+       <img src="images/logo.png" alt="KIYEKI">                    -->
+  <a class="logo" href="#haut" id="haut">
+    <svg viewBox="0 0 360 120" role="img" aria-label="KIYEKI">
+      <rect width="360" height="120" fill="#141414"/>
+      <polygon points="24,6 84,6 24,62" fill="#e1251b"/>
+      <polygon points="24,72 24,114 62,114" fill="#f7dc11"/>
+      <line x1="24" y1="68" x2="92" y2="4" stroke="#fff" stroke-width="7"/>
+      <line x1="46" y1="50" x2="96" y2="116" stroke="#fff" stroke-width="7"/>
+      <text x="104" y="100" fill="#fff" font-family="Arial, Helvetica, sans-serif"
+            font-size="104" textLength="246" lengthAdjust="spacingAndGlyphs">IYEKI</text>
+    </svg>
+  </a>
+</header>
+
+<!-- ===== LES ONGLETS (ils restent collés en haut quand on descend) ===== -->
+<nav class="onglets" aria-label="Rubriques du site">
+  <ul>
+    <li><a href="#presentation">Présentation</a></li>
+    <li><a href="#rubriques">Rubriques</a></li>
+    <li><a href="#annonces">Annonces</a></li>
+    <li><a href="#pays">Pays</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- ===== À LA UNE ===== -->
+  <section class="une largeur">
+    <article class="une-principale">
+      <div class="une-texte">
+        <p class="etiquette etiquette-jaune">L'appli</p>
+        <h1>Toutes les activités africaines, classées par rubriques</h1>
+        <p class="chapo">Restos, traiteurs, salons, mode, cosmétiques : en un clic, les gens découvrent votre activité rapidement.</p>
+        <a class="lire" href="#presentation">Voir la présentation</a>
+      </div>
+      <div class="photo photo-une">
+        <img src="images/une.jpg" alt="">
+      </div>
+    </article>
+
+    <article class="carte">
+      <div class="photo">
+        <img src="images/inscription.jpg" alt="">
+        <p class="etiquette etiquette-rouge sur-photo">Professionnels</p>
+      </div>
+      <div class="carte-texte">
+        <h2>Inscrivez votre activité</h2>
+        <p>Une annonce gratuite, ou une annonce payante plus avantageuse avec photo et description.</p>
+        <a class="lire" href="#annonces">Voir les annonces</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===== PRÉSENTATION : l'animation au format téléphone ===== -->
+  <section class="bloc largeur" id="presentation">
+    <h2 class="titre-bloc">Présentation</h2>
+
+    <div class="presentation">
+      <!-- L'animation vit dans son propre fichier (presentation.html).
+           On l'affiche ici dans une "fenêtre" : la balise <iframe>.    -->
+      <iframe class="telephone" src="presentation.html" title="Démonstration de l'appli KIYEKI en 5 écrans"></iframe>
+
+      <ol class="etapes">
+        <li>
+          <span class="etape-numero">01</span>
+          <h3>Découvrez</h3>
+          <p>Restos et traiteurs, salons de coiffure et de soins esthétiques, mode et cosmétiques.</p>
+        </li>
+        <li>
+          <span class="etape-numero">02</span>
+          <h3>Choisissez une rubrique</h3>
+          <p>Toutes les activités africaines sont classées par rubriques.</p>
+        </li>
+        <li>
+          <span class="etape-numero">03</span>
+          <h3>L'annonce gratuite</h3>
+          <p>Le nom de votre activité, votre adresse et votre numéro de téléphone.</p>
+        </li>
+        <li>
+          <span class="etape-numero">04</span>
+          <h3>L'annonce payante</h3>
+          <p>Plus avantageuse, avec photo et description. Les clients vous contactent directement à partir de l'appli.</p>
+        </li>
+        <li>
+          <span class="etape-numero">05</span>
+          <h3>Contactez-nous</h3>
+          <p>Pour réserver ou poser une question : site internet, WhatsApp ou téléphone.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== RUBRIQUES ===== -->
+  <section class="bloc largeur" id="rubriques">
+    <h2 class="titre-bloc">Toutes nos rubriques</h2>
+
+    <ul class="grille grille-rubriques">
+      <li class="carte"><div class="photo"><img src="images/rubrique-restaurants.jpg" alt=""></div><h3>Restaurants &amp; Bars</h3></li>
+      <li class="carte"><div class="photo"><img src="images/rubrique-traiteurs.jpg" alt=""></div><h3>Services Traiteurs</h3></li>
+      <li class="carte"><div class="photo"><img src="images/rubrique-take-away.jpg" alt=""></div><h3>Take Away</h3></li>
+      <li class="carte"><div class="photo"><img src="images/rubrique-epiceries.jpg" alt=""></div><h3>Alimentations Épiceries</h3></li>
+      <li class="carte"><div class="photo"><img src="images/rubrique-coiffure.jpg" alt=""></div><h3>Salons de coiffure</h3></li>
+      <li class="carte"><div class="photo"><img src="images/rubrique-esthetique.jpg" alt=""></div><h3>Salons Esthétique</h3></li>
+      <li class="carte"><div class="photo"><img src="images/rubrique-vetements.jpg" alt=""></div><h3>Boutiques Vêtements</h3></li>
+      <li class="carte"><div class="photo"><img src="images/rubrique-cosmetiques.jpg" alt=""></div><h3>Boutiques de Cosmétiques</h3></li>
+      <li class="carte"><div class="photo"><img src="images/rubrique-bijouteries.jpg" alt=""></div><h3>Bijouteries</h3></li>
+      <li class="carte"><div class="photo"><img src="images/rubrique-couturiers.jpg" alt=""></div><h3>Couturiers</h3></li>
+      <li class="carte"><div class="photo"><img src="images/rubrique-stylistes.jpg" alt=""></div><h3>Stylistes</h3></li>
+      <li class="carte"><div class="photo"><img src="images/rubrique-artisanat.jpg" alt=""></div><h3>Arts et artisanat</h3></li>
+    </ul>
+  </section>
+
+  <!-- ===== ANNONCES ===== -->
+  <section class="bloc largeur" id="annonces">
+    <h2 class="titre-bloc">Inscrire votre activité</h2>
+
+    <div class="grille grille-annonces">
+      <article class="carte">
+        <div class="photo">
+          <img src="images/annonce-gratuite.jpg" alt="">
+          <p class="etiquette etiquette-jaune sur-photo">Gratuite</p>
+        </div>
+        <div class="carte-texte">
+          <h3>L'annonce gratuite</h3>
+          <p>L'essentiel pour être trouvé :</p>
+          <ul class="liste-simple">
+            <li>le nom de votre activité</li>
+            <li>votre adresse</li>
+            <li>votre numéro de téléphone</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="carte">
+        <div class="photo">
+          <img src="images/annonce-payante.jpg" alt="">
+          <p class="etiquette etiquette-rouge sur-photo">Payante</p>
+        </div>
+        <div class="carte-texte">
+          <h3>L'annonce payante</h3>
+          <p>Plus avantageuse :</p>
+          <ul class="liste-simple">
+            <li>des photos de votre activité</li>
+            <li>une description de votre offre, de votre gamme, de sa spécificité</li>
+            <li>un bouton « Contacter » : les clients vous contactent directement à partir de l'appli</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== PAYS ===== -->
+  <section class="bloc largeur" id="pays">
+    <h2 class="titre-bloc">Les pays</h2>
+
+    <ul class="grille grille-pays">
+      <li><span class="drapeau drapeau-france" aria-hidden="true"></span>France</li>
+      <li><span class="drapeau drapeau-belgique" aria-hidden="true"></span>Belgique</li>
+      <li><span class="drapeau drapeau-luxembourg" aria-hidden="true"></span>Luxembourg</li>
+      <li><span class="drapeau drapeau-suisse" aria-hidden="true"></span>Suisse</li>
+    </ul>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <div class="largeur contact-interieur">
+      <div>
+        <h2 class="titre-contact">Pour réserver ou poser une question</h2>
+        <a class="bouton" href="https://www.kiyeki.com">Connectez-vous à notre site internet</a>
+      </div>
+
+      <!-- COORDONNÉES PROVISOIRES (fictives) : le site est public.
+           Quand tu voudras mettre les vraies, remplace les numéros et l'e-mail,
+           et remets les liens : href="tel:+32..." , href="https://wa.me/32..." , href="mailto:..." -->
+      <ul class="coordonnees">
+        <li>
+          <a class="numero" href="#">0400 00 00 00</a>
+          À partir de la Belgique
+        </li>
+        <li>
+          <a class="numero" href="#">+32 400 00 00 00</a>
+          À partir de la France et de l'Europe
+        </li>
+        <li>
+          <a href="#">WhatsApp</a> ·
+          <a href="#">contact@exemple.com</a> ·
+          <a href="https://www.kiyeki.com">www.kiyeki.com</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <p>KIYEKI — Toutes les activités africaines, en un clic.</p>
+</footer>
+
+</div><!-- fin de la colonne blanche -->
+
+<script src="site.js"></script>
+</body>
+</html>

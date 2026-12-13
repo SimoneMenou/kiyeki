@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="160" viewBox="0 0 120 160">
+  <!-- Motif géométrique répété sur les côtés du site.
+       Une "tuile" de 120 x 160 : le navigateur la répète dans tous les sens.
+       Couleurs du logo : noir #141414, rouge #e1251b, jaune #f7dc11. -->
+
+  <rect width="120" height="160" fill="#141414"/>
+
+  <!-- Bande 1 : triangles rouges pointe en haut, jaunes pointe en bas -->
+  <g fill="#e1251b">
+    <polygon points="0,40 20,0 40,40"/>
+    <polygon points="40,40 60,0 80,40"/>
+    <polygon points="80,40 100,0 120,40"/>
+  </g>
+  <g fill="#f7dc11">
+    <polygon points="0,0 20,0 0,40"/>
+    <polygon points="20,0 60,0 40,40"/>
+    <polygon points="60,0 100,0 80,40"/>
+    <polygon points="100,0 120,0 120,40"/>
+  </g>
+
+  <!-- Filet blanc -->
+  <rect y="44" width="120" height="3" fill="#ffffff"/>
+
+  <!-- Bande 2 : losanges jaunes avec un cœur rouge -->
+  <g fill="none" stroke="#f7dc11" stroke-width="4">
+    <polygon points="30,54 56,80 30,106 4,80"/>
+    <polygon points="90,54 116,80 90,106 64,80"/>
+  </g>
+  <g fill="#e1251b">
+    <polygon points="30,68 42,80 30,92 18,80"/>
+    <polygon points="90,68 102,80 90,92 78,80"/>
+  </g>
+  <!-- Petits points blancs entre les losanges -->
+  <g fill="#ffffff">
+    <rect x="57" y="77" width="6" height="6"/>
+    <rect x="-3" y="77" width="6" height="6"/>
+    <rect x="117" y="77" width="6" height="6"/>
+  </g>
+
+  <!-- Filet blanc -->
+  <rect y="113" width="120" height="3" fill="#ffffff"/>
+
+  <!-- Bande 3 : deux zigzags, un jaune et un rouge -->
+  <g fill="none" stroke-width="5" stroke-linejoin="miter">
+    <polyline stroke="#f7dc11" points="-15,140 0,124 15,140 30,124 45,140 60,124 75,140 90,124 105,140 120,124 135,140"/>
+    <polyline stroke="#e1251b" points="-15,154 0,138 15,154 30,138 45,154 60,138 75,154 90,138 105,154 120,138 135,154"/>
+  </g>
+</svg>
